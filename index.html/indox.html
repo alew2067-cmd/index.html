@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم كل يوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<div class="cart-floating-btn" onclick="toggleCart()">
+    🛒
+    <span class="cart-count" id="count">0</span>
+</div>
+    🛒
+    <span class="cart-count" id="count">0</span>
+</div>
+<div id="cart-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="toggleCart()">&times;</span>
+        <h2 style="text-align: center;">🛒 سلة الطلبات</h2>
+        <hr>
+        <div id="cart-items-list"></div>
+        <hr>
+        <div class="total-section">
+            <p>إجمالي الحساب: <span id="total-price" style="color: #e67e22;">0</span> د.ل</p>
+        </div>
+        <button class="checkout-btn" onclick="generateInvoice()">تأكيد الطلب</button>
+
+    </div>
+</div>
+<script src="script.js"></script>
+<div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>🧾 ملخص الطلب</h2>
+            <div id="cart-items-list"></div>
+            <div class="total-section">
+                <p>المجموع: <span id="total-price">0</span> د.ل</p>
+            </div>
+            <button class="checkout-btn" onclick="sendOrder()">تأكيد الطلب عبر الواتساب</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<!-- شاشة الترحيب -->
+ 
+<div id="welcomeScreen" class="welcome-screen">
+
+  <img src="images/شعار داخل التطبيق.jpg" class="welcome-logo">
+
+  <h1>مرحباً بك في تطبيق مطعم كل يوم </h1>
+
+  <button id="enterBtn">التالي</button>
+
+</div>
+
+<!-- نافذة الفاتورة -->
+<div id="invoiceModal" class="invoice-modal">
+  <div class="invoice-box">
+
+    <!-- الشعار -->
+    <img src="images/logo.png.jpg" class="invoice-logo">
+
+    <h2>فاتورة الطلب</h2>
+
+    <p><strong>اسم الزبون:</strong> <span id="customerName"></span></p>
+    <p><strong>رقم الطلب:</strong> <span id="orderNumber"></span></p>
+    <p><strong>التاريخ والوقت:</strong> <span id="orderDate"></span></p>
+
+    <hr>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الصنف</th>
+          <th>الكمية</th>
+          <th>الإجمالي</th>
+        </tr>
+      </thead>
+      <tbody id="invoiceItems"></tbody>
+    </table>
+
+    <h3>الإجمالي الكلي: <span id="invoiceTotal"></span> د.ل</h3>
+
+    <p class="note">يرجى إبراز هذه الفاتورة عند الاستلام</p>
+
+    <button id="closeInvoiceBtn">إغلاق</button>
+
+  </div>
+</div>
+
+<div id="invoiceModal" class="invoice-modal">
+  <div class="invoice-box">
+    <h2>فاتورة الطلب</h2>
+    <p><strong>اسم الزبون:</strong> <span id="customerName"></span></p>
+    <p><strong>رقم الطلب:</strong> <span id="orderNumber"></span></p>
+    <hr>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الصنف</th>
+          <th>الكمية</th>
+          <th>السعر</th>
+        </tr>
+      </thead>
+      <tbody id="invoiceItems"></tbody>
+    <!-- نافذة الفاتورة -->
+<div id="invoiceModal" class="invoice-modal">
+  <div class="invoice-box">
+
+    <img src="images/logo.jpg" class="invoice-logo">
+
+    <h2>فاتورة الطلب</h2>
+
+    <p><strong>اسم الزبون:</strong> <span id="customerName"></span></p>
+    <p><strong>رقم الطلب:</strong> <span id="orderNumber"></span></p>
+    <p><strong>التاريخ:</strong> <span id="orderDate"></span></p>
+
+    <hr>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الصنف</th>
+          <th>الكمية</th>
+          <th>الإجمالي</th>
+        </tr>
+      </thead>
+      <tbody id="invoiceItems"></tbody>
+    </table>
+
+    <h3>الإجمالي الكلي: <span id="invoiceTotal"></span> د.ل</h3>
+
+    <p class="note">يرجى إبراز هذه الفاتورة عند الاستلام</p>
+
+    <button onclick="closeInvoice()">إغلاق</button>
+
+  </div>
+</div>
+
+<body>
+<div class="header-section">
+    <img src="images/logo.png.jpg" class="logo" alt="Logo">
+    <h1>مطعم كل يوم</h1>
+</div>
+<div class="menu-grid">
+
+<div class="card">
+    <img src="images/سكالوب مشوي.jpg" alt="سكالوب دجاج">
+    <div class="card-content">
+        <h3>سكالوب دجاج</h3>
+        <p class="price">15 د.ل</p>
+        <button class="add-btn">إضافة</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="images/فاهيتا دجاج.jpg" alt="فاهيتا دجاج">
+    <div class="card-content">
+        <h3>فاهيتا دجاج</h3>
+        <p class="price">16 د.ل</p>
+        <button class="add-btn">إضافة</button>
+    </div>
+</div>
+    <div class="card">
+        <img src="images/هامبورغا لحم.jpg" alt="برجر لحم">
+        <div class="card-content">
+            <h3>برجر لحم وطني</h3>
+            <p class="price">10 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/هامبورغا لحم دبل.jpg" alt="برجر دبل">
+        <div class="card-content">
+            <h3>برجر لحم وطني دبل</h3>
+            <p class="price">17 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/هامبورغا دجاج.jpg" alt="برجر دجاج">
+        <div class="card-content">
+            <h3>برجر دجاج</h3>
+            <p class="price">8 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/طابونة.jpg" alt="طابونة">
+        <div class="card-content">
+            <h3>طابونه دجاج</h3>
+            <p class="price">10 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/شيش طاوق.jpg" alt="شيش طاووق">
+        <div class="card-content">
+            <h3>شيش طاووق</h3>
+            <p class="price">10 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/كساديا دجاج.jpg" alt="كساديا دجاج">
+        <div class="card-content">
+            <h3>كساديا دجاج</h3>
+            <p class="price">15 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/كساديا لحم.jpg" alt="كساديا لحم">
+        <div class="card-content">
+            <h3>كساديا لحم</h3>
+            <p class="price">18 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/تاكوس دجاج.jpg" alt="تاكوس دجاج">
+        <div class="card-content">
+            <h3>تاكوس دجاج</h3>
+            <p class="price">15 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/تاكوس لحم.jpg" alt="تاكوس لحم">
+        <div class="card-content">
+            <h3>تاكوس لحم</h3>
+            <p class="price">18 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/مشروب بيبسي.jpg" alt="بيبسي">
+        <div class="card-content">
+            <h3>مشروب بيبسي</h3>
+            <p class="price">3 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/مشروب ماريندا.jpg" alt="ماريندا برتقال">
+        <div class="card-content">
+            <h3>مشروب ماريندا برتقال</h3>
+            <p class="price">3 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/مشروب تفاح.webp" alt="ماريندا تفاح">
+        <div class="card-content">
+            <h3>مشروب ماريندا تفاح</h3>
+            <p class="price">3 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/مشروب سفن اب.png" alt="سفن اب">
+        <div class="card-content">
+            <h3>مشروب سفن اب</h3>
+            <p class="price">3 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/ماء.png" alt="ماء">
+        <div class="card-content">
+            <h3>ماء</h3>
+            <p class="price">0.5 د.ل</p>
+            <button class="add-btn">إضافة</button>
+        </div>
+    </div>
+
+</div>
